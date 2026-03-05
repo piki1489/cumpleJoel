@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Joel · 50 anys</title>
+
+    <style>
+      :root {
+        --bg: #0f0f10;
+        --paper: #141416;
+        --card: #17171a;
+        --ink: #f2f2f2;
+        --muted: rgba(242, 242, 242, 0.78);
+        --line: rgba(242, 242, 242, 0.16);
+        --red: #d11f2e;
+        --red2: #b51623;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          Helvetica,
+          sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            900px 600px at 15% 10%,
+            rgba(209, 31, 46, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(
+            800px 600px at 80% 30%,
+            rgba(209, 31, 46, 0.1),
+            transparent 60%
+          ),
+          linear-gradient(180deg, #0b0b0c, var(--bg));
+        min-height: 100vh;
+      }
+
+      /* grain sutil */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+        opacity: 0.1;
+        mix-blend-mode: overlay;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 48px auto;
+        padding: 22px;
+      }
+
+      .poster {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
+          radial-gradient(
+            900px 500px at 50% 0%,
+            rgba(209, 31, 46, 0.12),
+            transparent 55%
+          ),
+          var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+        overflow: hidden;
+      }
+
+      .topband {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.22);
+      }
+
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .pill.red {
+        border-color: rgba(209, 31, 46, 0.45);
+        color: #fff;
+        background: linear-gradient(
+          180deg,
+          rgba(209, 31, 46, 0.35),
+          rgba(209, 31, 46, 0.12)
+        );
+      }
+
+      .content {
+        padding: 28px 26px 24px;
+      }
+
+      .title {
+        text-align: center;
+        margin: 8px 0 6px;
+        font-weight: 950;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        font-size: clamp(44px, 6vw, 74px);
+        line-height: 1;
+      }
+
+      .subtitle {
+        text-align: center;
+        margin: 0 auto 18px;
+        color: var(--muted);
+        max-width: 780px;
+        font-size: clamp(16px, 2.2vw, 20px);
+        line-height: 1.6;
+      }
+
+      .rule {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(242, 242, 242, 0.22),
+          transparent
+        );
+        margin: 18px auto 16px;
+        max-width: 680px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      .note {
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 16px 14px;
+      }
+
+      .note h2 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(242, 242, 242, 0.7);
+        font-weight: 900;
+      }
+
+      .note p {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.65;
+        color: rgba(242, 242, 242, 0.9);
+      }
+
+      .emph {
+        color: #fff;
+        font-weight: 900;
+        padding: 0 0.18em;
+        border-bottom: 2px solid rgba(209, 31, 46, 0.55);
+      }
+
+      .video {
+        margin: 18px auto 0;
+        max-width: 860px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.6);
+      }
+
+      iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: 0;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 18px 16px 22px;
+        border-top: 1px solid var(--line);
+        background: rgba(0, 0, 0, 0.22);
+      }
+
+      .bigline {
+        font-weight: 950;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: clamp(18px, 2.4vw, 24px);
+      }
+
+      .stamp {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(209, 31, 46, 0.55);
+        color: #fff;
+        background: linear-gradient(
+          180deg,
+          rgba(209, 31, 46, 0.35),
+          rgba(209, 31, 46, 0.12)
+        );
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      /* mini “confetti” elegante: puntitos que caen */
+      .dot {
+        position: fixed;
+        top: -10px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(209, 31, 46, 0.75);
+        opacity: 0.35;
+        pointer-events: none;
+        animation: fall linear infinite;
+        filter: blur(0.1px);
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(112vh);
+        }
+      }
+
+      @media (min-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <section class="poster">
+        <div class="topband">
+          <span class="pill red">Joel</span>
+          <span class="pill">50 anys</span>
+          <span class="pill">Celebració</span>
+          <span class="pill">Amics · rialles · records</span>
+        </div>
+
+        <div class="content">
+          <div class="title">JOEL · 50</div>
+          <div class="subtitle">
+            Avui celebrem mig segle d’històries i d’amistat. Sense postureig:
+            <span class="emph">de veritat</span>. I amb el cor ben ple.
+          </div>
+
+          <div class="rule"></div>
+
+          <div class="grid">
+            <div class="note">
+              <h2>El missatge</h2>
+              <p>
+                Joel, que aquesta nova etapa et porti
+                <span class="emph">salut</span>,
+                <span class="emph">bon humor</span> i dies que valguin la pena.
+                Gràcies per ser-hi sempre.
+              </p>
+            </div>
+            <div class="note">
+              <h2>El brindis</h2>
+              <p>
+                Per tot el que ja has viscut… i per tot el que encara ve: més
+                plans, més viatges, més rialles i més “va, una última!”. 🥂
+              </p>
+            </div>
+          </div>
+
+          <div class="video">
+            <iframe
+              src="https://www.youtube.com/embed/VPcyo3-uTrw"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="bigline">
+            Per molts anys, Joel. Que en vinguin molts més.
+          </div>
+          <div class="stamp">🎸 50 anys · edició especial</div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // puntets subtils (no neón, no “fiesta loca”)
+      for (let i = 0; i < 45; i++) {
+        const d = document.createElement("div");
+        d.className = "dot";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.animationDuration = Math.random() * 6 + 6 + "s";
+        d.style.opacity = Math.random() * 0.25 + 0.1;
+        d.style.transform = "translateY(" + -Math.random() * 120 + "px)";
+        document.body.appendChild(d);
+      }
+    </script>
+  </body>
+</html>
